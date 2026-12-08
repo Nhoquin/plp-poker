@@ -85,7 +85,10 @@
 
   async function verifySavedState(expected){
     const row = await fetchOfficialClock({silent:false,force:true});
-    if(!rawStateMatches(row,expected)){
+    const finalTableAcceleration = Boolean(expected?.running) && Number(row?.level_seconds) === 600
+      && Number(row?.remaining_seconds) <= 600 && Number(row?.remaining_seconds) >= 0
+      && Number(row?.level) >= Number(expected.level);
+    if(!rawStateMatches(row,expected) && !finalTableAcceleration){
       setProof('⚠ ALTERAÇÃO NÃO CONFIRMADA ONLINE','bad');
       if(typeof showToast === 'function') showToast('O servidor não confirmou a alteração do Blind Clock.');
       return false;
