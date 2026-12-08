@@ -1,7 +1,7 @@
 /* PLP V63: despesas parceladas, encerramento da temporada, amistosos e regras de blinds */
 (() => {
 'use strict';
-const BUILD='63';
+const BUILD='64';
 const state={expenses:[],installments:[],friendlies:[],seasons:[],busy:false};
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
