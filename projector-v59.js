@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const BUILD = '63';
+  const BUILD = '64';
   const mode = new URLSearchParams(location.search).get('projector') === 'clock';
   const fallbackBlinds = [
     ['100 / 200','200'],['200 / 400','400'],['300 / 600','600'],['400 / 800','800'],
