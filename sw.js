@@ -1,5 +1,5 @@
-// V60 correction of stage participant aliases
-const PLP_BUILD = '60';
+// V63 expenses, friendlies, season closure, and 3-player blind speed
+const PLP_BUILD = '63';
 const CACHE = `plp-2026-v${PLP_BUILD}`;
 const CACHE_PREFIX = 'plp-2026-v';
 const PAGE = './index.html';
@@ -40,6 +40,7 @@ const SHELL_ASSETS = [
   './live-roster-v58.js',
   './projector-v59.js',
   './stage-correction-v60.js',
+  './plp-features-v63.js',
   './assets/plp-logo-v47.png',
   './assets/splash-logo-v47.png',
   './assets/poker-bg-v32.webp',
