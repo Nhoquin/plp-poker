@@ -94,6 +94,7 @@ function renderExpenses(){
  }).join('');
  t.innerHTML=`<h3>Outras despesas cadastradas</h3><p>Lançamentos adicionais feitos pela administração, com parcelas e vencimentos individuais.</p>
  <div class="v63-kpis"><div><span>Total lançado</span><b>${money(paidValue+dueValue)}</b></div><div><span>Já pago</span><b>${money(paidValue)}</b></div><div><span>A pagar</span><b>${money(dueValue)}</b></div></div>
+ ${admin()?'<div class="v63-row" style="margin-top:12px"><button data-go="plpExpensesAdminV63" class="v63-btn">+ Lançar outra despesa</button></div>':''}
  <div class="v63-notice">Este controle é adicional ao extrato histórico, cuja base apresentada no aplicativo é de 18/09/2026. O saldo global somente será definitivo após conciliar as receitas e despesas antigas.</div>
  ${rows.length?details:'<p>Nenhuma despesa adicional cadastrada.</p>'}`;
 }
