@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const BUILD = '59';
+  const BUILD = '63';
   const mode = new URLSearchParams(location.search).get('projector') === 'clock';
   const fallbackBlinds = [
     ['100 / 200','200'],['200 / 400','400'],['300 / 600','600'],['400 / 800','800'],
@@ -96,9 +96,10 @@
     if(!r) return {level:0,remaining:1200,running:false};
     let level=Math.max(0,Math.min(b.length-1,Number(r.level)||0));
     let rem=Math.max(0,Number(r.remaining_seconds)||0);
+    const duration=Math.max(60,Number(r.level_seconds)||1200);
     if(!r.running || !r.started_at) return {level:level,remaining:rem,running:false};
     let elapsed=Math.max(0,Math.floor((nowServer()-Date.parse(r.started_at))/1000));
-    while(elapsed>=rem && level<b.length-1){ elapsed-=rem; level++; rem=1200; }
+    while(elapsed>=rem && level<b.length-1){ elapsed-=rem; level++; rem=duration; }
     if(level===b.length-1 && elapsed>=rem) return {level:level,remaining:0,running:false};
     return {level:level,remaining:Math.max(0,rem-elapsed),running:true};
   }
@@ -161,7 +162,7 @@
     if(!root)return;
     const b=list(),v=view(),level=Math.max(0,Math.min(b.length-1,v.level)),next=Math.min(level+1,b.length-1),s=state.stage;
     const started=!!s?.game_started && s?.status==='open',finalized=s?.status==='finalized',clockLive=!!v.running;
-    root.querySelector('#p59Stage').textContent=s ? String(s.championship||'').toUpperCase()+' • ETAPA '+s.stage_number : 'PRIMEIRA LIGA DE POKER';
+    root.querySelector('#p59Stage').textContent=s ? s.championship==='amistoso' ? ('AMISTOSO • '+String(s.title||'Partida')) : (String(s.championship||'').toUpperCase()+' • ETAPA '+s.stage_number) : 'PRIMEIRA LIGA DE POKER';
     root.querySelector('#p59Sub').textContent=clockLive ? 'BLIND CLOCK EM ANDAMENTO' : finalized ? 'ETAPA FINALIZADA • RELÓGIO PAUSADO' : started ? 'BLIND CLOCK PAUSADO' : 'AGUARDANDO INÍCIO DA PARTIDA';
     root.querySelector('#p59Level').textContent='NÍVEL '+(level+1);
     root.querySelector('#p59Time').textContent=fmt(v.remaining);
