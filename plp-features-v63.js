@@ -47,7 +47,7 @@ function ensureStyles(){
 function screen(id,title,subtitle){
  const main=document.querySelector('main');if(!main||$(id))return;
  const sec=document.createElement('section');sec.className='screen';sec.id=id;
- sec.innerHTML=`<div class="screen-top"><div class="screen-top-inner"><img class="mini-logo" src="assets/plp-logo-v47.png" alt="PLP"><div><h2>${esc(title)}</h2><p>${esc(subtitle)}</p></div><button type="button" class="back-home" data-go="admin">‹</button></div></div><div id="${id}Body"></div>`;
+ sec.innerHTML=`<div class="screen-top"><div class="screen-top-inner"><img class="mini-logo" src="assets/plp-logo-v47.png" alt="PLP"><div><h2>${esc(title)}</h2><p>${esc(subtitle)}</p></div><button type="button" class="back-home" data-go="${id==='plpFriendsScreenV63'?'tournament':'admin'}">‹</button></div></div><div id="${id}Body"></div>`;
  main.appendChild(sec);
 }
 function ensureUI(){
