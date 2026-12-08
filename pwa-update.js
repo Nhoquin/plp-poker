@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const BUILD = '60';
+  const BUILD = '63';
   const BANNER_ID = 'plpUpdateReady';
   const APPLY_KEY = 'plpApplyingBuild';
   let registration = null;
