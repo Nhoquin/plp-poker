@@ -1,5 +1,5 @@
-// V63 expenses, friendlies, season closure, and 3-player blind speed
-const PLP_BUILD = '63';
+// V64 release - expenses, friendlies, final competition and 3-player blind clock
+const PLP_BUILD = '64';
 const CACHE = `plp-2026-v${PLP_BUILD}`;
 const CACHE_PREFIX = 'plp-2026-v';
 const PAGE = './index.html';
