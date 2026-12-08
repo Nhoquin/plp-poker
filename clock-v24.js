@@ -116,7 +116,7 @@
       }else if(action === 'nextLevel'){
         const max = Array.isArray(blinds) ? blinds.length-1 : 14;
         next.level = Math.min(next.level+1,max);
-        next.remaining = 1200;
+        next.remaining = Math.max(60,Number(row.level_seconds)||1200);
       }else if(action === 'resetClock'){
         next = {level:0,remaining:1200,running:false};
       }else{
